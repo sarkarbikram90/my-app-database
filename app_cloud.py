@@ -65,4 +65,5 @@ def add_employee():
 
 if __name__ == '__main__':
     init_db()
-    app.run(debug=True)
+    debug_mode = os.getenv('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(debug=debug_mode)
